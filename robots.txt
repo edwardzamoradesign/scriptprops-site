@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scriptprops.com/sitemap.xml
