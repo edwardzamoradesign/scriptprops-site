@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <script>(function(){try{var p=new URLSearchParams(location.search);if(p.get('notrack')==='1')localStorage.setItem('sp_notrack','1');if(p.get('notrack')==='0')localStorage.removeItem('sp_notrack');if(localStorage.getItem('sp_notrack')==='1'){window['ga-disable-G-G7Y49BJFED']=true;}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G7Y49BJFED"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G7Y49BJFED');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G7Y49BJFED');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var r=a.getAttribute('rel')||'',h=a.href,l=a.getAttribute('aria-label')||'',i=l.indexOf('Sign up on ');
+if(r.indexOf('sponsored')>-1){gtag('event','referral_click',{app:i>-1?l.slice(i+11).split(' (')[0]:a.hostname,link_url:h});}
+else if(a.hostname.indexOf('ko-fi.com')>-1)gtag('event','tip_click',{link_url:h});
+else if((a.hostname==='x.com'||a.hostname==='twitter.com')&&a.pathname.toLowerCase().indexOf('/scriptprops')===0)gtag('event','x_follow_click',{link_url:h});},true);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commanders vs Titans Player Props &amp; Picks, Week 13 (2026) | ScriptProps</title>
 <meta name="description" content="Commanders at Titans player props: Commanders by 3.5 in thunderstorms. It’s a lean, and the weather is the story. Game script, test combo, touchdowns and sim numbers, graded.">
