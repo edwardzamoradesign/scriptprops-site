@@ -8,6 +8,7 @@
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var r=a.getAttribute('rel')||'',h=a.href,l=a.getAttribute('aria-label')||'',i=l.indexOf('Sign up on ');
 if(r.indexOf('sponsored')>-1){gtag('event','referral_click',{app:i>-1?l.slice(i+11).split(' (')[0]:a.hostname,link_url:h});}
 else if(a.classList.contains('gs-calc')){var q=location.pathname.split('/');gtag('event','calc_link_click',{game:(q[3]||'')+'/'+(q[4]||''),section:a.getAttribute('data-calc')||''});}
+else if(a.classList.contains('gl'))gtag('event','glossary_click',{term:a.hash.slice(1),page:location.pathname});
 else if(a.classList.contains('lc'))gtag('event','learn_cta_click',{page:location.pathname,link_url:h});
 else if(a.hostname.indexOf('ko-fi.com')>-1)gtag('event','tip_click',{link_url:h});
 else if((a.hostname==='x.com'||a.hostname==='twitter.com')&&a.pathname.toLowerCase().indexOf('/scriptprops')===0)gtag('event','x_follow_click',{link_url:h});
@@ -30,6 +31,7 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 .sp a{color:#ECEEF2}.sp a:hover{color:#8DB6F5}
 .sp button,.sp a{-webkit-tap-highlight-color:transparent}
 @media (max-width:480px){.sp nav[aria-label=Main]{gap:0!important;max-width:calc(100% + 12px);overflow-x:auto;scrollbar-width:none}.sp nav[aria-label=Main]::-webkit-scrollbar{display:none}.sp nav[aria-label=Main] a{padding:3px 5px 0!important;font-size:15px}}
+@media (max-width:480px){.sp main [style*="font-size: 14px"]:not([style*="999px"]):not(nav *):not(th):not(th *),.sp aside [style*="font-size: 14px"],.sp footer [style*="font-size: 14px"],.sp footer{font-size:16px!important}}
 .sp-bar{scrollbar-width:none}.sp-bar::-webkit-scrollbar{display:none}
 .sp .sp-bar a:hover,.sp .sp-g:hover{border-color:#ECEEF2!important}
 .sp .sp-g:hover{color:#ECEEF2}
@@ -49,7 +51,7 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 <div id="top" class="sp" style="min-height: 100%; background: #0E1014; color: #ECEEF2; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5; color-scheme: dark">
 
 <header style="background: #171A21; border-bottom: 1px solid #2A2F39">
-<div style="max-width: 892px; margin: 0 auto; box-sizing: border-box; padding: 4px 16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px"><a href="/" style="display: flex; align-items: center; min-height: 48px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 26px; font-weight: 800; font-style: italic; line-height: 1; letter-spacing: 0.01em; color: #ECEEF2; text-decoration: none; white-space: nowrap" aria-label="ScriptProps home">SCRIPT<span aria-hidden="true" style="color: #FF4438; margin: 0 .04em">/</span>PROPS</a><nav aria-label="Main" style="display: flex; gap: 4px; margin: 0 -6px"><a href="/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Games</a><a href="/track-record/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Track record</a><a href="/how-it-works/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">How it works</a><a href="/apps/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Apps</a><a href="/learn/" aria-current="page" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid #ECEEF2; font-weight: 600; text-decoration: none; white-space: nowrap">Learn</a></nav></div>
+<div style="max-width: 892px; margin: 0 auto; box-sizing: border-box; padding: 4px 16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px"><a href="/" style="display: flex; align-items: center; min-height: 48px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 26px; font-weight: 800; font-style: italic; line-height: 1; letter-spacing: 0.01em; color: #ECEEF2; text-decoration: none; white-space: nowrap" aria-label="ScriptProps home">SCRIPT<span aria-hidden="true" style="color: #FF4438; margin: 0 .04em">/</span>PROPS</a><nav aria-label="Main" style="display: flex; gap: 4px; margin: 0 -8px"><a href="/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 8px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Games</a><a href="/track-record/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 8px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Track record</a><a href="/how-it-works/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 8px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">How it works</a><a href="/apps/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 8px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Apps</a><a href="/learn/" aria-current="page" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 8px 0; border-bottom: 3px solid #ECEEF2; font-weight: 600; text-decoration: none; white-space: nowrap">Learn</a></nav></div>
 </header>
 
 
@@ -63,7 +65,7 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 
 
 <style>
-.bc{max-width:892px;margin:0 auto;box-sizing:border-box;padding:24px 16px 8px;display:flex;flex-direction:column;gap:28px}
+.bc{max-width:892px;margin:0 auto;box-sizing:border-box;padding:24px 16px 8px;display:flex;flex-direction:column;gap:32px}
 .bc h1{margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:44px;line-height:1;font-weight:800}
 .bc h2{margin:0;font-size:22px;line-height:1.25;font-weight:700}
 .bc h3{margin:0;font-size:18px;line-height:1.3;font-weight:700}
@@ -79,7 +81,7 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 .bc .seg label:has(input:focus-visible){outline:3px solid #7FA8F0;outline-offset:2px}
 .bc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;align-items:start}
 .bc .card{box-sizing:border-box;padding:16px;background:#171A21;border:1px solid #2A2F39;border-radius:12px;display:flex;flex-direction:column;gap:16px}
-.bc .f{display:flex;flex-direction:column;gap:6px}
+.bc .f{display:flex;flex-direction:column;gap:8px}
 .bc .f label,.bc .f .lb{font-weight:600}
 .bc .hint{font-size:14px;color:#A3AAB8}
 .bc input[type=number],.bc select{box-sizing:border-box;width:100%;min-height:48px;padding:8px 12px;border-radius:8px;border:1px solid #7A8396;background:#0E1014;color:#ECEEF2;font:600 18px/1.2 'IBM Plex Mono',ui-monospace,monospace;color-scheme:dark}
@@ -90,20 +92,20 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 .bc input[aria-invalid=true]{border-color:#FF8A8F}
 .bc .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bc .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.bc .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.bc .chk{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer}
 .bc .chk input{width:22px;height:22px;accent-color:#ECEEF2;margin:0}
 .bc .big{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:64px;line-height:1;font-weight:800;letter-spacing:.01em}
 .bc dl{margin:0;display:flex;flex-direction:column}
-.bc dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #2A2F39}
+.bc dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #2A2F39}
 .bc dt{color:#C3C8D2}
 .bc dd{margin:0;font:600 16px/1.5 'IBM Plex Mono',ui-monospace,monospace;text-align:right}
-.bc .verdict{padding:12px 14px;border-radius:10px;background:#262A33;font-weight:600}
+.bc .verdict{padding:12px 16px;border-radius:10px;background:#262A33;font-weight:600}
 .bc .verdict.ok{background:#123222;color:#6EDB95}
 .bc .verdict.no{background:#3A1517;color:#FF8A8F}
 .bc .err{color:#FF8A8F;font-size:14px;font-weight:600}
 .bc .prose{max-width:66ch;display:flex;flex-direction:column;gap:20px}
 .bc .prose p+p{margin-top:8px}
-.bc code{font:500 15px/1.5 'IBM Plex Mono',ui-monospace,monospace;background:#171A21;border:1px solid #2A2F39;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.bc code{font:500 15px/1.5 'IBM Plex Mono',ui-monospace,monospace;background:#171A21;border:1px solid #2A2F39;border-radius:6px;padding:1px 8px;white-space:nowrap}
 .bc .cta{align-self:flex-start;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;background:#FF4438;color:#0E1014!important;font-weight:700;text-decoration:none}
 .bc .cta:hover{background:#FF6A60}.bc .cta:active{background:#E63A2F}
 .bc .cta:focus-visible{outline:3px solid #ECEEF2;outline-offset:2px}
@@ -113,12 +115,12 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 .bc-bar button:focus-visible{outline:3px solid #7FA8F0;outline-offset:2px;border-radius:6px}
 .bc-bar .k{font-size:14px;color:#A3AAB8;white-space:nowrap}
 .bc-bar strong{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:28px;line-height:1;font-weight:800}
-.bc-bar .v{padding:2px 8px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.bc-bar .v{padding:4px 8px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
 .bc-bar .v.ok{background:#123222;color:#6EDB95}.bc-bar .v.no{background:#3A1517;color:#FF8A8F}
 .bc-bar .go{margin-left:auto;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media (min-width:809px){.bc-bar{display:none!important}}
 @media (max-width:808px){html{scroll-padding-bottom:80px}}
-@media (max-width:480px){.bc h1{font-size:38px}.bc .big{font-size:56px}.bc .row3{grid-template-columns:1fr 1fr 1fr;gap:8px}.bc .seg label{flex:1 1 auto;justify-content:center;padding:0 12px}}
+@media (max-width:480px){.bc .hint,.bc .err{font-size:16px}.bc h1{font-size:38px}.bc .big{font-size:56px}.bc .row3{grid-template-columns:1fr 1fr 1fr;gap:8px}.bc .seg label{flex:1 1 auto;justify-content:center;padding:0 12px}}
 </style>
 <main class="bc" id="calc">
 <div>
@@ -154,6 +156,7 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 </div>
 
 <div data-mode="pickem" hidden>
+<div class="f" style="margin-bottom:16px"><label for="bc-app">Payouts</label><select id="bc-app" aria-describedby="bc-app-h"><option value="">Enter my own</option><option value="pp">PrizePicks standard</option><option value="ud">Underdog standard</option></select><span class="hint" id="bc-app-h">Standard payouts from each app’s help center, as of Dec 9, 2026. Apps change payouts for some picks, so use the number on your entry if it differs.</span></div>
 <div class="row2">
 <div class="f"><label for="bc-pt">Play type</label><select id="bc-pt"><option value="power">All must hit</option><option value="flex">Flex</option></select></div>
 <div class="f"><label for="bc-legs">Picks</label><select id="bc-legs"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
@@ -161,12 +164,12 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 <div class="f" data-pt="power" style="margin-top:16px"><label for="bc-m">Payout multiplier</label><input id="bc-m" type="number" inputmode="decimal" autocomplete="off" step="any" min="1" value="6" aria-describedby="bc-m-h bc-m-e"><span class="hint" id="bc-m-h">Total payout for a $1 entry, like 3 for 3x.</span><span class="err" id="bc-m-e" hidden></span></div>
 <div data-pt="flex" hidden style="margin-top:16px">
 <p class="lb" style="font-weight:600">Payout multipliers</p>
-<div class="row3" style="margin-top:6px">
+<div class="row3" style="margin-top:8px">
 <div class="f"><label for="bc-f0" class="hint" style="font-weight:600">All hit</label><input id="bc-f0" type="number" inputmode="decimal" autocomplete="off" step="any" min="0" value="10"></div>
 <div class="f"><label for="bc-f1" class="hint" style="font-weight:600">1 miss</label><input id="bc-f1" type="number" inputmode="decimal" autocomplete="off" step="any" min="0" value="2"></div>
 <div class="f"><label for="bc-f2" class="hint" style="font-weight:600">2 misses</label><input id="bc-f2" type="number" inputmode="decimal" autocomplete="off" step="any" min="0" value="0.4"></div>
 </div>
-<p class="hint" style="margin-top:6px">Example numbers. Use the payouts your app shows for this entry, since they change by app and by pick.</p>
+<p class="hint" style="margin-top:8px">Payout for each result. Leave a box at 0 if that result pays nothing.</p>
 </div>
 </div>
 
@@ -177,7 +180,7 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 <h2 id="bc-out-h" class="hint" style="font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Break-even</h2>
 <div>
 <p class="big" id="bc-be">52.4%</p>
-<p id="bc-be-t" style="margin-top:6px" aria-live="polite">You need to win 52.4% of the time to break even.</p>
+<p id="bc-be-t" style="margin-top:8px" aria-live="polite">You need to win 52.4% of the time to break even.</p>
 <p class="err" id="bc-err" hidden></p>
 </div>
 <dl id="bc-dl"></dl>
@@ -250,7 +253,16 @@ if(touched&&window.gtag&&!sent[mode]){clearTimeout(timer);timer=setTimeout(funct
 }
 document.querySelectorAll('input[name=bc-mode]').forEach(function(r){r.addEventListener('change',function(){mode=r.value;show();calc();});});
 $('bc-fee').addEventListener('change',function(){$('bc-feebox').hidden=!this.checked;});
-$('bc-pt').addEventListener('change',function(){var f=this.value==='flex';document.querySelector('[data-pt=power]').hidden=f;document.querySelector('[data-pt=flex]').hidden=!f;$('bc-legs').value=f?'5':'3';});
+// Pick'em presets (Dec 9, 2026): standard payouts from the PrizePicks and Underdog help centers. Flex = [all hit, 1 miss, 2 misses].
+var PAY={pp:{power:{2:3,3:6,4:10,5:20,6:37.5},flex:{2:[2,0.5,0],3:[3,1,0],4:[6,1.5,0],5:[10,2,0.4],6:[25,2,0.4]}},
+ud:{power:{2:3.5,3:6.5,4:10,5:20,6:35,7:65,8:120},flex:{3:[3.25,1.09,0],4:[6,1.5,0],5:[10,2.5,0],6:[25,2.6,0.25],7:[40,2.75,0.5],8:[80,3,1]}}};
+function preset(){var app=$('bc-app').value,pt=$('bc-pt').value,o=$('bc-legs').options,t=app&&PAY[app][pt];
+[].forEach.call(o,function(x){x.disabled=!!t&&!(x.text in t);});
+if(!t)return;if(!(o[$('bc-legs').selectedIndex].text in t)){var k=Object.keys(t);$('bc-legs').value=k.indexOf('5')>-1?'5':k[0];}
+var v=t[$('bc-legs').value];if(pt==='power')$('bc-m').value=v;else{$('bc-f0').value=v[0];$('bc-f1').value=v[1];$('bc-f2').value=v[2];}}
+$('bc-pt').addEventListener('change',function(){var f=this.value==='flex';document.querySelector('[data-pt=power]').hidden=f;document.querySelector('[data-pt=flex]').hidden=!f;$('bc-legs').value=f?'5':'3';preset();});
+$('bc-app').addEventListener('change',preset);$('bc-legs').addEventListener('change',preset);
+['bc-m','bc-f0','bc-f1','bc-f2'].forEach(function(id){$(id).addEventListener('input',function(){if($('bc-app').value){$('bc-app').value='';preset();}});});
 $('bc-form').addEventListener('input',function(){touched=true;calc();});
 $('bc-form').addEventListener('change',function(){touched=true;calc();});
 $('bc-cta').addEventListener('click',function(){if(window.gtag)gtag('event','learn_cta_click',{page:'break-even-calculator',link_url:this.href});});
