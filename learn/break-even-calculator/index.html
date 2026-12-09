@@ -107,6 +107,16 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 .bc .cta:hover{background:#FF6A60}.bc .cta:active{background:#E63A2F}
 .bc .cta:focus-visible{outline:3px solid #ECEEF2;outline-offset:2px}
 .bc [hidden]{display:none!important}
+.bc-bar{position:fixed;left:0;right:0;bottom:0;z-index:5;box-sizing:border-box;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:#171A21;border-top:1px solid #3A404C;box-shadow:0 -8px 24px rgba(0,0,0,.4)}
+.bc-bar button{box-sizing:border-box;width:100%;min-height:48px;display:flex;align-items:center;gap:12px;padding:0 4px;border:0;background:transparent;color:#ECEEF2;font:inherit;text-align:left;cursor:pointer}
+.bc-bar button:focus-visible{outline:3px solid #7FA8F0;outline-offset:2px;border-radius:6px}
+.bc-bar .k{font-size:14px;color:#A3AAB8;white-space:nowrap}
+.bc-bar strong{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:28px;line-height:1;font-weight:800}
+.bc-bar .v{padding:2px 8px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.bc-bar .v.ok{background:#123222;color:#6EDB95}.bc-bar .v.no{background:#3A1517;color:#FF8A8F}
+.bc-bar .go{margin-left:auto;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media (min-width:809px){.bc-bar{display:none!important}}
+@media (max-width:808px){html{scroll-padding-bottom:80px}}
 @media (max-width:480px){.bc h1{font-size:38px}.bc .big{font-size:56px}.bc .row3{grid-template-columns:1fr 1fr 1fr;gap:8px}.bc .seg label{flex:1 1 auto;justify-content:center;padding:0 12px}}
 </style>
 <main class="bc" id="calc">
@@ -162,7 +172,7 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 <div class="f" style="padding-top:16px;border-top:1px solid #2A2F39"><label for="bc-me">Your chance <span class="muted" style="font-weight:400">(optional)</span></label><input id="bc-me" type="number" inputmode="decimal" autocomplete="off" step="any" min="0" max="100" placeholder="e.g. 58" aria-describedby="bc-me-h"><span class="hint" id="bc-me-h"><span data-mode="odds">Your own chance this side wins, in %.</span><span data-mode="cents" hidden>Your own chance this contract wins, in %.</span><span data-mode="pickem" hidden>Your chance for each pick, in %. Assumes the picks don’t depend on each other.</span></span></div>
 </form>
 
-<section class="card" aria-labelledby="bc-out-h">
+<section class="card" id="bc-out" aria-labelledby="bc-out-h" tabindex="-1" style="scroll-margin-top:16px">
 <h2 id="bc-out-h" class="hint" style="font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Break-even</h2>
 <div>
 <p class="big" id="bc-be">52.4%</p>
@@ -173,6 +183,8 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 <p class="verdict" id="bc-v" hidden></p>
 </section>
 </div>
+
+<div class="bc-bar" id="bc-bar" hidden><button type="button" id="bc-bar-btn" aria-controls="bc-out"><span class="k">Break-even</span><strong id="bc-bar-be">52.4%</strong><span class="v" id="bc-bar-v" hidden></span><span class="go">See details</span></button></div>
 
 <a class="cta" href="/" id="bc-cta">See this week’s ScriptProps prices</a>
 
@@ -199,10 +211,11 @@ function flexEV(p,n,pays){var ev=0;for(var m=0;m<pays.length&&m<=n;m++)ev+=choos
 function solveFlex(n,pays){if(flexEV(1,n,pays)<1)return NaN;var lo=0,hi=1;for(var i=0;i<60;i++){var mid=(lo+hi)/2;if(flexEV(mid,n,pays)<1)lo=mid;else hi=mid;}return (lo+hi)/2;}
 function show(sel){[].forEach.call(document.querySelectorAll('.bc [data-mode]'),function(el){el.hidden=el.getAttribute('data-mode')!==mode;});}
 function rows(list){$('bc-dl').innerHTML=list.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('');}
-function fail(msg,id){$('bc-be').textContent='—';$('bc-be-t').textContent='Fix the highlighted field to see your break-even.';if(id){$(id).setAttribute('aria-invalid','true');var e=$(id+'-e');if(e){e.textContent=msg;e.hidden=false;}}else{$('bc-err').textContent=msg;$('bc-err').hidden=false;}rows([]);$('bc-v').hidden=true;}
+function fail(msg,id){$('bc-be').textContent='—';$('bc-be-t').textContent='Fix the highlighted field to see your break-even.';if(id){$(id).setAttribute('aria-invalid','true');var e=$(id+'-e');if(e){e.textContent=msg;e.hidden=false;}}else{$('bc-err').textContent=msg;$('bc-err').hidden=false;}rows([]);$('bc-v').hidden=true;bar('—');}
 function verdict(me,be,ret){var v=$('bc-v');if(me==null){v.hidden=true;return;}if(isNaN(me)||me<=0||me>=100){v.hidden=false;v.className='verdict';v.textContent='Enter your chance as a number between 0 and 100.';return;}
 var gap=me/100-be;v.hidden=false;if(Math.abs(gap)<0.0005){v.className='verdict';v.textContent='Right at break-even. Expected return on $10: about $0.';return;}v.className='verdict '+(gap>0?'ok':'no');
 v.textContent=(gap>0?'Above break-even by ':'Below break-even by ')+Math.abs(gap*100).toFixed(1)+' points. Expected return on $10: '+money(ret(me/100))+'.';}
+function bar(t,me,be){$('bc-bar-be').textContent=t;var v=$('bc-bar-v');if(me==null||isNaN(me)||me<=0||me>=100||be==null){v.hidden=true;return;}var g=(me/100-be)*100;v.hidden=false;v.className='v '+(g>=0.05?'ok':g<=-0.05?'no':'');v.textContent=Math.abs(g)<0.05?'Even':(g>0?'+':'−')+Math.abs(g).toFixed(1)+' pts';}
 function calc(){
 $('bc-err').hidden=true;var me=num('bc-me'),be,list=[],ret;
 ['bc-am','bc-am2','bc-c','bc-m'].forEach(function(id){$(id).removeAttribute('aria-invalid');$(id+'-e').hidden=true;});
@@ -231,7 +244,7 @@ ret=function(p){return 10*(flex?flexEV(p,n2,pays):Math.pow(p,n2)*pays[0])-10;};
 }
 $('bc-be').textContent=pct(be);
 $('bc-be-t').textContent=mode==='pickem'?'Each pick needs to hit '+pct(be)+' of the time to break even.':'You need to win '+pct(be)+' of the time to break even.';
-rows(list);verdict(me,be,ret);
+rows(list);verdict(me,be,ret);bar(pct(be),me,be);
 if(touched&&window.gtag&&!sent[mode]){clearTimeout(timer);timer=setTimeout(function(){if(!sent[mode]){sent[mode]=1;gtag('event','price_check',{platform:mode==='cents'?'prediction_market':mode});}},1500);}
 }
 document.querySelectorAll('input[name=bc-mode]').forEach(function(r){r.addEventListener('change',function(){mode=r.value;show();calc();});});
@@ -253,6 +266,10 @@ b.textContent='';b.appendChild(document.createTextNode(msg));if(f){var st=docume
 b.appendChild(document.createTextNode(per?' ScriptProps gives all '+n+' a '+all+'% chance together, about '+per+'% per pick. The payout is the lowest one worth it. Change it to what your app shows.':' The price is the one we saw when we posted, and your chance is the ScriptProps chance. Change the price to what your app shows.'));
 b.hidden=false;})();
 show();calc();
+// Phones (Dec 9): sticky result bar while the result card is still below the screen. Tapping it jumps to the card.
+(function(){var card=$('bc-out'),b=$('bc-bar');if(!window.IntersectionObserver)return;
+new IntersectionObserver(function(es){var r=es[0];b.hidden=r.isIntersecting||r.boundingClientRect.top<0;}).observe(card);
+$('bc-bar-btn').addEventListener('click',function(){var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;card.scrollIntoView({behavior:m?'auto':'smooth',block:'start'});card.focus({preventScroll:true});});})();
 })();
 </script>
 
