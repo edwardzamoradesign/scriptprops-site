@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var p=new URLSearchParams(location.search);if(p.get('notrack')==='1')localStorage.setItem('sp_notrack','1');if(p.get('notrack')==='0')localStorage.removeItem('sp_notrack');if(localStorage.getItem('sp_notrack')==='1'){window['ga-disable-G-G7Y49BJFED']=true;}}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G7Y49BJFED"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G7Y49BJFED');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var r=a.getAttribute('rel')||'',h=a.href,l=a.getAttribute('aria-label')||'',i=l.indexOf('Sign up on ');
+if(r.indexOf('sponsored')>-1){gtag('event','referral_click',{app:i>-1?l.slice(i+11).split(' (')[0]:a.hostname,link_url:h});}
+else if(a.classList.contains('gs-calc')){var q=location.pathname.split('/');gtag('event','calc_link_click',{game:(q[3]||'')+'/'+(q[4]||''),section:a.getAttribute('data-calc')||''});}
+else if(a.classList.contains('lc'))gtag('event','learn_cta_click',{page:location.pathname,link_url:h});
+else if(a.hostname.indexOf('ko-fi.com')>-1)gtag('event','tip_click',{link_url:h});
+else if((a.hostname==='x.com'||a.hostname==='twitter.com')&&a.pathname.toLowerCase().indexOf('/scriptprops')===0)gtag('event','x_follow_click',{link_url:h});},true);</script>
+<script>(function(){if(!window.IntersectionObserver)return;var q=location.pathname.split('/');if(q[1]!=='nfl'||q.length<5||q[3].indexOf('week-')!==0)return;var g=q[3]+'/'+q[4],seen={},io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var k=e.target.id.slice(e.target.id.indexOf('-')+1);io.unobserve(e.target);if(seen[k])return;seen[k]=1;gtag('event','section_view',{game:g,section:k});});},{rootMargin:'0px 0px -40% 0px'});
+function scan(){document.querySelectorAll('section.gs-a[id]').forEach(function(s){if(!s.dataset.gaw){s.dataset.gaw=1;io.observe(s);}});}
+document.addEventListener('DOMContentLoaded',function(){scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});});})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFL Props Glossary: Odds, Juice, More/Less, Game Script &amp; More | ScriptProps</title>
+<meta name="description" content="Plain-English definitions of NFL prop terms: implied probability, break-even, juice, no-vig price, More/Less, flex plays, correlation, game script and more.">
+<link rel="canonical" href="https://scriptprops.com/learn/glossary/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ScriptProps"><meta property="og:title" content="NFL Props Glossary: Betting and Pick’em Terms in Plain English"><meta property="og:description" content="Plain-English definitions of NFL prop terms: implied probability, break-even, juice, no-vig price, More/Less, flex plays, correlation, game script and more."><meta property="og:url" content="https://scriptprops.com/learn/glossary/">
+<meta property="og:image" content="https://scriptprops.com/og/default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ScriptProps: NFL player props, game scripts and fair prices">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@scriptprops"><meta name="twitter:title" content="NFL Props Glossary: Betting and Pick’em Terms in Plain English"><meta name="twitter:image" content="https://scriptprops.com/og/default.png">
+<meta name="theme-color" content="#0E1014">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0E1014;color-scheme:dark}
+.sp a{color:#ECEEF2}.sp a:hover{color:#8DB6F5}
+.sp button,.sp a{-webkit-tap-highlight-color:transparent}
+@media (max-width:480px){.sp nav[aria-label=Main]{gap:0!important;max-width:calc(100% + 12px);overflow-x:auto;scrollbar-width:none}.sp nav[aria-label=Main]::-webkit-scrollbar{display:none}.sp nav[aria-label=Main] a{padding:3px 5px 0!important;font-size:15px}}
+.sp-bar{scrollbar-width:none}.sp-bar::-webkit-scrollbar{display:none}
+.sp .sp-bar a:hover,.sp .sp-g:hover{border-color:#ECEEF2!important}
+.sp .sp-g:hover{color:#ECEEF2}
+.sp .sp-cta:hover{background:#FF6A60!important}
+.sp .sp-tip:hover{background:#262A33}
+.sp .sp-tip:focus-visible{outline:3px solid #ECEEF2;outline-offset:2px}
+.sp .sp-cta:focus-visible{outline:3px solid #ECEEF2;outline-offset:2px}
+.sp .sp-f:hover{background:#1E222A!important}
+.sp a:focus-visible,.sp button:focus-visible{outline:3px solid #7FA8F0;outline-offset:2px}
+</style>
+<style>html{background:#0E1014}body{margin:0;background:#0E1014;color:#ECEEF2;color-scheme:dark}.gs .gs-b{display:none!important}.gs .gs-f{cursor:default}.gs .gs-f svg{display:none}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","name":"ScriptProps NFL props glossary","url":"https://scriptprops.com/learn/glossary/","hasDefinedTerm":[{"@type":"DefinedTerm","name":"American odds","description":"The sportsbook format like -110 or +150. A minus number is what you risk to win $100. A plus number is what you win on a $100 bet.","url":"https://scriptprops.com/learn/glossary/#american-odds"},{"@type":"DefinedTerm","name":"Implied probability","description":"The win rate a price assumes. -110 implies 52.4%, +150 implies 40%, and a 55¢ contract implies 55%.","url":"https://scriptprops.com/learn/glossary/#implied-probability"},{"@type":"DefinedTerm","name":"Break-even","description":"The share of the time a bet has to win for you to come out even in the long run. It is the implied probability after fees. Find it for any price with the break-even calculator.","url":"https://scriptprops.com/learn/glossary/#break-even"},{"@type":"DefinedTerm","name":"Juice (vig)","description":"The house’s cut built into the price. On a -110 / -110 line the two sides add up to 104.8%, and the extra 4.8% is the juice.","url":"https://scriptprops.com/learn/glossary/#juice"},{"@type":"DefinedTerm","name":"No-vig price","description":"A price with the juice taken out, so both sides add up to 100%. It is a rough read of what the market really thinks.","url":"https://scriptprops.com/learn/glossary/#no-vig"},{"@type":"DefinedTerm","name":"Fair price","description":"The price where a bet neither wins nor loses money in the long run, given a chance you believe. If you think something hits 60% of the time, its fair price is 60¢ or -150.","url":"https://scriptprops.com/learn/glossary/#fair-price"},{"@type":"DefinedTerm","name":"Edge","description":"The gap between your chance and the break-even chance. A 58% read on a 52.4% price is about a 5.6-point edge. Small edges are easy to be wrong about.","url":"https://scriptprops.com/learn/glossary/#edge"},{"@type":"DefinedTerm","name":"Expected value (EV)","description":"What a bet wins or loses on average per play. Positive EV means the price is good for you over time, even though any single bet can still lose.","url":"https://scriptprops.com/learn/glossary/#expected-value"},{"@type":"DefinedTerm","name":"Cents pricing","description":"How prediction markets show prices. A contract costs between 1¢ and 99¢ and pays $1 if it wins, so the price reads straight as a chance.","url":"https://scriptprops.com/learn/glossary/#cents-pricing"},{"@type":"DefinedTerm","name":"Yes/no contract","description":"A prediction market contract on one outcome, like “Will he have 5+ catches?” Buy Yes if you think it happens, No if you don’t.","url":"https://scriptprops.com/learn/glossary/#yes-no-contract"},{"@type":"DefinedTerm","name":"Taker and maker fees","description":"A taker order fills right away at the posted price and usually pays a fee. A maker order rests on the book until someone fills it and usually pays less or nothing. Fees raise your break-even.","url":"https://scriptprops.com/learn/glossary/#taker-fee"},{"@type":"DefinedTerm","name":"Line shopping","description":"Checking the same prop on a few apps and taking the best price. It is the simplest edge there is. See Apps for the ones we compare.","url":"https://scriptprops.com/learn/glossary/#line-shopping"},{"@type":"DefinedTerm","name":"Closing line value (CLV)","description":"Whether the price you got was better than the last price before kickoff. Beating the close regularly is a good sign your reads are ahead of the market.","url":"https://scriptprops.com/learn/glossary/#closing-line-value"},{"@type":"DefinedTerm","name":"Player prop","description":"A bet on one player’s stat in one game, like catches, rushing yards or touchdowns, instead of who wins.","url":"https://scriptprops.com/learn/glossary/#prop"},{"@type":"DefinedTerm","name":"More/Less","description":"Pick’em app wording for over and under. You pick whether a player goes more or less than the line.","url":"https://scriptprops.com/learn/glossary/#more-less"},{"@type":"DefinedTerm","name":"Multiplier","description":"What a pick’em entry pays per dollar if it wins. A 3x entry turns $10 into $30.","url":"https://scriptprops.com/learn/glossary/#multiplier"},{"@type":"DefinedTerm","name":"Power play","description":"A pick’em entry where every pick has to hit to get paid. Higher multipliers, no room for a miss.","url":"https://scriptprops.com/learn/glossary/#power-play"},{"@type":"DefinedTerm","name":"Flex play","description":"A pick’em entry that still pays something with one or two misses, at lower multipliers than a power play.","url":"https://scriptprops.com/learn/glossary/#flex-play"},{"@type":"DefinedTerm","name":"Alt line","description":"A different line on the same stat, like 3+ catches instead of 4.5. Easier lines cost more, harder ones pay more.","url":"https://scriptprops.com/learn/glossary/#alt-line"},{"@type":"DefinedTerm","name":"Ladder","description":"Several alt lines on the same player at once, like 50+, 75+ and 100+ yards, so a big game pays more than once.","url":"https://scriptprops.com/learn/glossary/#ladder"},{"@type":"DefinedTerm","name":"Combo (parlay)","description":"Several picks in one bet that all have to hit. The payout grows with each pick, and so does the chance of a miss.","url":"https://scriptprops.com/learn/glossary/#combo"},{"@type":"DefinedTerm","name":"Correlation","description":"When picks tend to hit or miss together, like a quarterback’s yards and his top receiver’s yards. It changes how likely a combo really is, so multiplying single chances can be off.","url":"https://scriptprops.com/learn/glossary/#correlation"},{"@type":"DefinedTerm","name":"Push and void","description":"A push lands exactly on the line and returns your stake. A void usually happens when a player doesn’t play. Apps handle these differently, often dropping the pick and lowering the multiplier.","url":"https://scriptprops.com/learn/glossary/#push-void"},{"@type":"DefinedTerm","name":"Game script","description":"How a game is likely to unfold: who leads, how fast it’s played, and when each team runs or throws. A team protecting a lead runs more; a team chasing throws more. ScriptProps starts every card here.","url":"https://scriptprops.com/learn/glossary/#game-script"},{"@type":"DefinedTerm","name":"Spread","description":"How many points the favorite is expected to win by. Vikings -5 means the market expects Minnesota to win by about 5.","url":"https://scriptprops.com/learn/glossary/#spread"},{"@type":"DefinedTerm","name":"Total","description":"The combined points the market expects. Higher totals usually mean more plays, more passing and more chances for yards and touchdowns.","url":"https://scriptprops.com/learn/glossary/#total"},{"@type":"DefinedTerm","name":"Pace","description":"How fast a team runs plays. More plays means more chances for every volume stat.","url":"https://scriptprops.com/learn/glossary/#pace"},{"@type":"DefinedTerm","name":"Garbage time","description":"Late in a lopsided game, when the losing team throws a lot and backups play. It can push a prop over or under after the result is decided.","url":"https://scriptprops.com/learn/glossary/#garbage-time"},{"@type":"DefinedTerm","name":"Injury report","description":"The team’s list of hurt players during the week, marked out, doubtful or questionable. It moves prices before the final word on who plays.","url":"https://scriptprops.com/learn/glossary/#injury-report"},{"@type":"DefinedTerm","name":"Inactives","description":"The official list of who won’t play, posted about 90 minutes before kickoff. The last big price move before a game.","url":"https://scriptprops.com/learn/glossary/#inactives"},{"@type":"DefinedTerm","name":"Unit","description":"A standard bet size, so results compare no matter how much someone bets. The track record counts 1 unit per pick at the posted price.","url":"https://scriptprops.com/learn/glossary/#unit"},{"@type":"DefinedTerm","name":"Hit rate","description":"How often picks win. It means little without the price: hitting 60% at a 65% break-even still loses money.","url":"https://scriptprops.com/learn/glossary/#hit-rate"},{"@type":"DefinedTerm","name":"Sample size","description":"How many results you have. A dozen picks can look great or terrible by luck alone, so judge a method over many games.","url":"https://scriptprops.com/learn/glossary/#sample-size"},{"@type":"DefinedTerm","name":"ScriptProps chance","description":"Our chance a prop hits. ScriptSim plays each game out thousands of times, and we line its numbers up with market prices and this season’s games. See How it works.","url":"https://scriptprops.com/learn/glossary/#scriptprops-chance"},{"@type":"DefinedTerm","name":"Worth it at","description":"The worst price on a card we’d still take. At any worse price, the ScriptProps chance doesn’t beat the break-even by enough.","url":"https://scriptprops.com/learn/glossary/#worth-it"},{"@type":"DefinedTerm","name":"Test combo","description":"One three-part combo per game built from the expected game script: a rushing, a passing and a receiving part. We post it to test the method, not as a pick.","url":"https://scriptprops.com/learn/glossary/#test-combo"}]}</script>
+</head>
+<body>
+
+
+<div id="top" class="sp" style="min-height: 100%; background: #0E1014; color: #ECEEF2; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5; color-scheme: dark">
+
+<header style="background: #171A21; border-bottom: 1px solid #2A2F39">
+<div style="max-width: 892px; margin: 0 auto; box-sizing: border-box; padding: 4px 16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px"><a href="/" style="display: flex; align-items: center; min-height: 48px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 26px; font-weight: 800; font-style: italic; line-height: 1; letter-spacing: 0.01em; color: #ECEEF2; text-decoration: none; white-space: nowrap" aria-label="ScriptProps home">SCRIPT<span aria-hidden="true" style="color: #FF4438; margin: 0 .04em">/</span>PROPS</a><nav aria-label="Main" style="display: flex; gap: 4px; margin: 0 -6px"><a href="/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Games</a><a href="/track-record/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Track record</a><a href="/how-it-works/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">How it works</a><a href="/apps/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Apps</a><a href="/learn/" aria-current="page" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid #ECEEF2; font-weight: 600; text-decoration: none; white-space: nowrap">Learn</a></nav></div>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+<style>
+.lg{max-width:892px;margin:0 auto;box-sizing:border-box;padding:24px 16px 8px;display:flex;flex-direction:column;gap:24px}
+.lg h1{margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:44px;line-height:1;font-weight:800}
+.lg .lede{margin:8px 0 0;font-size:18px;max-width:56ch;color:#C3C8D2}
+.lg nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.lg nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #3A404C;background:#171A21;font-weight:600;text-decoration:none}
+.lg nav a:hover{border-color:#ECEEF2}
+.lg h2{margin:0 0 4px;font-size:22px;line-height:1.25;font-weight:700}
+.lg dl{margin:0;max-width:70ch}
+.lg dt{scroll-margin-top:16px;padding-top:16px;border-top:1px solid #2A2F39;font-weight:700;font-size:18px}
+.lg dd{margin:4px 0 16px;color:#ECEEF2}
+.lg dd a{font-weight:600}
+.lg dt:target{color:#8DB6F5}
+.lg .cta{align-self:flex-start;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;background:#FF4438;color:#0E1014!important;font-weight:700;text-decoration:none}
+.lg .cta:hover{background:#FF6A60}
+.lg .cta:focus-visible{outline:3px solid #ECEEF2;outline-offset:2px}
+@media (max-width:480px){.lg h1{font-size:38px}}
+</style>
+<main class="lg">
+<div>
+<h1>Glossary</h1>
+<p class="lede">The words you’ll see on ScriptProps and on prop apps, in plain English.</p>
+</div>
+
+<nav aria-label="Glossary sections"><ul>
+<li><a href="#pricing">Prices and odds</a></li>
+<li><a href="#apps">Apps and entries</a></li>
+<li><a href="#games">Games and scripts</a></li>
+<li><a href="#tracking">Tracking results</a></li>
+</ul></nav>
+
+<section aria-labelledby="pricing"><h2 id="pricing">Prices and odds</h2><dl>
+<dt id="american-odds">American odds</dt><dd>The sportsbook format like -110 or +150. A minus number is what you risk to win $100. A plus number is what you win on a $100 bet.</dd>
+<dt id="implied-probability">Implied probability</dt><dd>The win rate a price assumes. -110 implies 52.4%, +150 implies 40%, and a 55¢ contract implies 55%.</dd>
+<dt id="break-even">Break-even</dt><dd>The share of the time a bet has to win for you to come out even in the long run. It is the implied probability after fees. Find it for any price with the <a href="/learn/break-even-calculator/">break-even calculator</a>.</dd>
+<dt id="juice">Juice (vig)</dt><dd>The house’s cut built into the price. On a -110 / -110 line the two sides add up to 104.8%, and the extra 4.8% is the juice.</dd>
+<dt id="no-vig">No-vig price</dt><dd>A price with the juice taken out, so both sides add up to 100%. It is a rough read of what the market really thinks.</dd>
+<dt id="fair-price">Fair price</dt><dd>The price where a bet neither wins nor loses money in the long run, given a chance you believe. If you think something hits 60% of the time, its fair price is 60¢ or -150.</dd>
+<dt id="edge">Edge</dt><dd>The gap between your chance and the break-even chance. A 58% read on a 52.4% price is about a 5.6-point edge. Small edges are easy to be wrong about.</dd>
+<dt id="expected-value">Expected value (EV)</dt><dd>What a bet wins or loses on average per play. Positive EV means the price is good for you over time, even though any single bet can still lose.</dd>
+<dt id="cents-pricing">Cents pricing</dt><dd>How prediction markets show prices. A contract costs between 1¢ and 99¢ and pays $1 if it wins, so the price reads straight as a chance.</dd>
+<dt id="yes-no-contract">Yes/no contract</dt><dd>A prediction market contract on one outcome, like “Will he have 5+ catches?” Buy Yes if you think it happens, No if you don’t.</dd>
+<dt id="taker-fee">Taker and maker fees</dt><dd>A taker order fills right away at the posted price and usually pays a fee. A maker order rests on the book until someone fills it and usually pays less or nothing. Fees raise your break-even.</dd>
+<dt id="line-shopping">Line shopping</dt><dd>Checking the same prop on a few apps and taking the best price. It is the simplest edge there is. See <a href="/apps/">Apps</a> for the ones we compare.</dd>
+<dt id="closing-line-value">Closing line value (CLV)</dt><dd>Whether the price you got was better than the last price before kickoff. Beating the close regularly is a good sign your reads are ahead of the market.</dd>
+</dl></section>
+
+<section aria-labelledby="apps"><h2 id="apps">Apps and entries</h2><dl>
+<dt id="prop">Player prop</dt><dd>A bet on one player’s stat in one game, like catches, rushing yards or touchdowns, instead of who wins.</dd>
+<dt id="more-less">More/Less</dt><dd>Pick’em app wording for over and under. You pick whether a player goes more or less than the line.</dd>
+<dt id="multiplier">Multiplier</dt><dd>What a pick’em entry pays per dollar if it wins. A 3x entry turns $10 into $30.</dd>
+<dt id="power-play">Power play</dt><dd>A pick’em entry where every pick has to hit to get paid. Higher multipliers, no room for a miss.</dd>
+<dt id="flex-play">Flex play</dt><dd>A pick’em entry that still pays something with one or two misses, at lower multipliers than a power play.</dd>
+<dt id="alt-line">Alt line</dt><dd>A different line on the same stat, like 3+ catches instead of 4.5. Easier lines cost more, harder ones pay more.</dd>
+<dt id="ladder">Ladder</dt><dd>Several alt lines on the same player at once, like 50+, 75+ and 100+ yards, so a big game pays more than once.</dd>
+<dt id="combo">Combo (parlay)</dt><dd>Several picks in one bet that all have to hit. The payout grows with each pick, and so does the chance of a miss.</dd>
+<dt id="correlation">Correlation</dt><dd>When picks tend to hit or miss together, like a quarterback’s yards and his top receiver’s yards. It changes how likely a combo really is, so multiplying single chances can be off.</dd>
+<dt id="push-void">Push and void</dt><dd>A push lands exactly on the line and returns your stake. A void usually happens when a player doesn’t play. Apps handle these differently, often dropping the pick and lowering the multiplier.</dd>
+</dl></section>
+
+<section aria-labelledby="games"><h2 id="games">Games and scripts</h2><dl>
+<dt id="game-script">Game script</dt><dd>How a game is likely to unfold: who leads, how fast it’s played, and when each team runs or throws. A team protecting a lead runs more; a team chasing throws more. ScriptProps starts every card here.</dd>
+<dt id="spread">Spread</dt><dd>How many points the favorite is expected to win by. Vikings -5 means the market expects Minnesota to win by about 5.</dd>
+<dt id="total">Total</dt><dd>The combined points the market expects. Higher totals usually mean more plays, more passing and more chances for yards and touchdowns.</dd>
+<dt id="pace">Pace</dt><dd>How fast a team runs plays. More plays means more chances for every volume stat.</dd>
+<dt id="garbage-time">Garbage time</dt><dd>Late in a lopsided game, when the losing team throws a lot and backups play. It can push a prop over or under after the result is decided.</dd>
+<dt id="injury-report">Injury report</dt><dd>The team’s list of hurt players during the week, marked out, doubtful or questionable. It moves prices before the final word on who plays.</dd>
+<dt id="inactives">Inactives</dt><dd>The official list of who won’t play, posted about 90 minutes before kickoff. The last big price move before a game.</dd>
+</dl></section>
+
+<section aria-labelledby="tracking"><h2 id="tracking">Tracking results</h2><dl>
+<dt id="unit">Unit</dt><dd>A standard bet size, so results compare no matter how much someone bets. The <a href="/track-record/">track record</a> counts 1 unit per pick at the posted price.</dd>
+<dt id="hit-rate">Hit rate</dt><dd>How often picks win. It means little without the price: hitting 60% at a 65% break-even still loses money.</dd>
+<dt id="sample-size">Sample size</dt><dd>How many results you have. A dozen picks can look great or terrible by luck alone, so judge a method over many games.</dd>
+<dt id="scriptprops-chance">ScriptProps chance</dt><dd>Our chance a prop hits. ScriptSim plays each game out thousands of times, and we line its numbers up with market prices and this season’s games. See <a href="/how-it-works/">How it works</a>.</dd>
+<dt id="worth-it">Worth it at</dt><dd>The worst price on a card we’d still take. At any worse price, the ScriptProps chance doesn’t beat the break-even by enough.</dd>
+<dt id="test-combo">Test combo</dt><dd>One three-part combo per game built from the expected game script: a rushing, a passing and a receiving part. We post it to test the method, not as a pick.</dd>
+</dl></section>
+
+<a class="cta lc" href="/learn/break-even-calculator/">Try the break-even calculator</a>
+</main>
+
+<aside aria-labelledby="support-h" style="max-width: 892px; margin: 0 auto; box-sizing: border-box; padding: 24px 16px 0"><div style="box-sizing: border-box; padding: 16px; border-radius: 12px; background: #171A21; border: 1px solid #3A404C; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="flex: 1 1 280px"><h2 id="support-h" style="margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700">Keep ScriptProps free</h2><p style="margin: 4px 0 0; color: #C3C8D2; text-wrap: pretty">Every card, pick and result here is free. If it helps you, you can chip in to cover the data and hosting.</p></div>
+<a href="https://ko-fi.com/scriptprops" target="_blank" rel="noopener" aria-label="Support ScriptProps on Ko-fi (opens in a new tab)" class="sp-tip" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 8px; border: 2px solid #ECEEF2; color: #ECEEF2; font-weight: 700; text-decoration: none">Support on Ko-fi</a>
+
+</div></aside>
+
+<footer style="max-width: 892px; margin: 0 auto; box-sizing: border-box; padding: 24px 16px 40px; font-size: 14px; color: #A3AAB8"><div style="padding-top: 16px; border-top: 1px solid #3A404C; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; max-width: 80ch">Information only. A good price can still lose. 18+ or 21+ depending on the app and your state. Gambling problem? Call <span style="white-space: nowrap">1-800-GAMBLER</span>. Player stats from nflverse. Links on the Apps page are paid referral links.</p><p style="margin: 0"><a href="/terms/" style="color:#C3C8D2">Terms</a> · <a href="/privacy/" style="color:#C3C8D2">Privacy</a> · <a href="https://x.com/scriptprops" target="_blank" rel="noopener" style="color:#C3C8D2">Follow on X</a></p></div></footer>
+</div>
+
+</body>
+</html>
