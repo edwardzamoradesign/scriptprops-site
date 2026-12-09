@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var p=new URLSearchParams(location.search);if(p.get('notrack')==='1')localStorage.setItem('sp_notrack','1');if(p.get('notrack')==='0')localStorage.removeItem('sp_notrack');if(localStorage.getItem('sp_notrack')==='1'){window['ga-disable-G-G7Y49BJFED']=true;}}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G7Y49BJFED"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G7Y49BJFED');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var r=a.getAttribute('rel')||'',h=a.href,l=a.getAttribute('aria-label')||'',i=l.indexOf('Sign up on ');
+if(r.indexOf('sponsored')>-1){gtag('event','referral_click',{app:i>-1?l.slice(i+11).split(' (')[0]:a.hostname,link_url:h});}
+else if(a.hostname.indexOf('ko-fi.com')>-1)gtag('event','tip_click',{link_url:h});
+else if((a.hostname==='x.com'||a.hostname==='twitter.com')&&a.pathname.toLowerCase().indexOf('/scriptprops')===0)gtag('event','x_follow_click',{link_url:h});},true);</script>
+<script>(function(){if(!window.IntersectionObserver)return;var q=location.pathname.split('/');if(q[1]!=='nfl'||q.length<5||q[3].indexOf('week-')!==0)return;var g=q[3]+'/'+q[4],seen={},io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var k=e.target.id.slice(e.target.id.indexOf('-')+1);io.unobserve(e.target);if(seen[k])return;seen[k]=1;gtag('event','section_view',{game:g,section:k});});},{rootMargin:'0px 0px -40% 0px'});
+function scan(){document.querySelectorAll('section.gs-a[id]').forEach(function(s){if(!s.dataset.gaw){s.dataset.gaw=1;io.observe(s);}});}
+document.addEventListener('DOMContentLoaded',function(){scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});});})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break-Even Calculator for Props: Odds, Kalshi Cents &amp; Pick’em | ScriptProps</title>
+<meta name="description" content="Free break-even calculator. Turn American odds, Kalshi or Polymarket cents (with fees), or PrizePicks and Underdog style payouts into the win rate you need.">
+<link rel="canonical" href="https://scriptprops.com/learn/break-even-calculator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ScriptProps"><meta property="og:title" content="Break-Even Calculator: Odds, Kalshi Cents &amp; Pick’em Payouts"><meta property="og:description" content="Free break-even calculator. Turn American odds, Kalshi or Polymarket cents (with fees), or PrizePicks and Underdog style payouts into the win rate you need."><meta property="og:url" content="https://scriptprops.com/learn/break-even-calculator/">
+<meta property="og:image" content="https://scriptprops.com/og/default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ScriptProps: NFL player props, game scripts and fair prices">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@scriptprops"><meta name="twitter:title" content="Break-Even Calculator: Odds, Kalshi Cents &amp; Pick’em Payouts"><meta name="twitter:image" content="https://scriptprops.com/og/default.png">
+<meta name="theme-color" content="#0E1014">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0E1014;color-scheme:dark}
+.sp a{color:#ECEEF2}.sp a:hover{color:#8DB6F5}
+.sp button,.sp a{-webkit-tap-highlight-color:transparent}
+@media (max-width:480px){.sp nav[aria-label=Main]{gap:0!important;max-width:calc(100% + 12px);overflow-x:auto;scrollbar-width:none}.sp nav[aria-label=Main]::-webkit-scrollbar{display:none}.sp nav[aria-label=Main] a{padding:3px 5px 0!important;font-size:15px}}
+.sp-bar{scrollbar-width:none}.sp-bar::-webkit-scrollbar{display:none}
+.sp .sp-bar a:hover,.sp .sp-g:hover{border-color:#ECEEF2!important}
+.sp .sp-g:hover{color:#ECEEF2}
+.sp .sp-cta:hover{background:#FF6A60!important}
+.sp .sp-tip:hover{background:#262A33}
+.sp .sp-tip:focus-visible{outline:3px solid #ECEEF2;outline-offset:2px}
+.sp .sp-cta:focus-visible{outline:3px solid #ECEEF2;outline-offset:2px}
+.sp .sp-f:hover{background:#1E222A!important}
+.sp a:focus-visible,.sp button:focus-visible{outline:3px solid #7FA8F0;outline-offset:2px}
+</style>
+<style>html{background:#0E1014}body{margin:0;background:#0E1014;color:#ECEEF2;color-scheme:dark}.gs .gs-b{display:none!important}.gs .gs-f{cursor:default}.gs .gs-f svg{display:none}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ScriptProps Break-Even Calculator","url":"https://scriptprops.com/learn/break-even-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the break-even for -110 odds?","acceptedAnswer":{"@type":"Answer","text":"At -110 you need to win 110 / 210 = 52.4% of the time to break even."}},{"@type":"Question","name":"How do Kalshi fees change break-even?","acceptedAnswer":{"@type":"Answer","text":"Kalshi’s standard taker fee is 0.07 × contracts × price × (1 − price), rounded up to the next cent. A 55¢ contract costs about 2¢ more, so break-even moves from 55% to about 57%."}},{"@type":"Question","name":"What win rate does a pick’em entry need?","acceptedAnswer":{"@type":"Answer","text":"When every pick must hit, a payout of M times on n picks breaks even when each pick hits (1 / M) to the power of 1 / n. A 3-pick at 6x needs about 55% per pick; a 2-pick at 3x needs about 57.7%."}}]}]}</script>
+</head>
+<body>
+
+
+<div id="top" class="sp" style="min-height: 100%; background: #0E1014; color: #ECEEF2; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5; color-scheme: dark">
+
+<header style="background: #171A21; border-bottom: 1px solid #2A2F39">
+<div style="max-width: 892px; margin: 0 auto; box-sizing: border-box; padding: 4px 16px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px"><a href="/" style="display: flex; align-items: center; min-height: 48px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 26px; font-weight: 800; font-style: italic; line-height: 1; letter-spacing: 0.01em; color: #ECEEF2; text-decoration: none; white-space: nowrap" aria-label="ScriptProps home">SCRIPT<span aria-hidden="true" style="color: #FF4438; margin: 0 .04em">/</span>PROPS</a><nav aria-label="Main" style="display: flex; gap: 4px; margin: 0 -6px"><a href="/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Games</a><a href="/track-record/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Track record</a><a href="/how-it-works/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">How it works</a><a href="/apps/" aria-current="false" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid transparent; font-weight: 600; text-decoration: none; white-space: nowrap">Apps</a><a href="/learn/" aria-current="page" style="display: flex; align-items: center; min-width: 44px; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 3px 6px 0; border-bottom: 3px solid #ECEEF2; font-weight: 600; text-decoration: none; white-space: nowrap">Learn</a></nav></div>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+<style>
+.bc{max-width:892px;margin:0 auto;box-sizing:border-box;padding:24px 16px 8px;display:flex;flex-direction:column;gap:28px}
+.bc h1{margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:44px;line-height:1;font-weight:800}
+.bc h2{margin:0;font-size:22px;line-height:1.25;font-weight:700}
+.bc h3{margin:0;font-size:18px;line-height:1.3;font-weight:700}
+.bc p{margin:0}
+.bc .lede{margin-top:8px;font-size:18px;max-width:56ch;text-wrap:pretty;color:#C3C8D2}
+.bc .muted{color:#A3AAB8}
+.bc .seg{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.bc .seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bc .seg label{position:relative;display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:8px;border:1px solid #3A404C;background:#171A21;font-weight:600;cursor:pointer;white-space:nowrap}
+.bc .seg input{position:absolute;opacity:0;width:1px;height:1px}
+.bc .seg label:has(input:checked){border-color:#ECEEF2;background:#262A33}
+.bc .seg label:has(input:focus-visible){outline:3px solid #7FA8F0;outline-offset:2px}
+.bc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;align-items:start}
+.bc .card{box-sizing:border-box;padding:16px;background:#171A21;border:1px solid #2A2F39;border-radius:12px;display:flex;flex-direction:column;gap:16px}
+.bc .f{display:flex;flex-direction:column;gap:6px}
+.bc .f label,.bc .f .lb{font-weight:600}
+.bc .hint{font-size:14px;color:#A3AAB8}
+.bc input[type=number],.bc select{box-sizing:border-box;width:100%;min-height:48px;padding:8px 12px;border-radius:8px;border:1px solid #3A404C;background:#0E1014;color:#ECEEF2;font:600 18px/1.2 'IBM Plex Mono',ui-monospace,monospace;color-scheme:dark}
+.bc select{font:600 16px/1.2 'IBM Plex Sans',system-ui,sans-serif}
+.bc input[type=number]:focus,.bc select:focus{outline:3px solid #7FA8F0;outline-offset:1px;border-color:#7FA8F0}
+.bc input[aria-invalid=true]{border-color:#FF8A8F}
+.bc .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bc .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bc .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.bc .chk input{width:22px;height:22px;accent-color:#ECEEF2;margin:0}
+.bc .big{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:64px;line-height:1;font-weight:800;letter-spacing:.01em}
+.bc dl{margin:0;display:flex;flex-direction:column}
+.bc dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #2A2F39}
+.bc dt{color:#C3C8D2}
+.bc dd{margin:0;font:600 16px/1.5 'IBM Plex Mono',ui-monospace,monospace;text-align:right}
+.bc .verdict{padding:12px 14px;border-radius:10px;background:#262A33;font-weight:600}
+.bc .verdict.ok{background:#123222;color:#6EDB95}
+.bc .verdict.no{background:#3A1517;color:#FF8A8F}
+.bc .err{color:#FF8A8F;font-size:14px;font-weight:600}
+.bc .prose{max-width:66ch;display:flex;flex-direction:column;gap:20px}
+.bc .prose p+p{margin-top:8px}
+.bc code{font:500 15px/1.5 'IBM Plex Mono',ui-monospace,monospace;background:#171A21;border:1px solid #2A2F39;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.bc .cta{align-self:flex-start;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;background:#FF4438;color:#0E1014!important;font-weight:700;text-decoration:none}
+.bc .cta:hover{background:#FF6A60}
+.bc .cta:focus-visible{outline:3px solid #ECEEF2;outline-offset:2px}
+.bc [hidden]{display:none!important}
+@media (max-width:480px){.bc h1{font-size:38px}.bc .big{font-size:56px}.bc .row3{grid-template-columns:1fr 1fr 1fr;gap:8px}.bc .seg label{flex:1 1 auto;justify-content:center;padding:0 12px}}
+</style>
+<main class="bc" id="calc">
+<div>
+<h1>Break-even calculator</h1>
+<p class="lede">Enter the price your app shows. See the win rate you need just to break even, then compare it to your own read.</p>
+</div>
+
+<fieldset class="seg" id="bc-mode">
+<legend>Price type</legend>
+<label><input type="radio" name="bc-mode" value="odds" checked>Sportsbook odds</label>
+<label><input type="radio" name="bc-mode" value="cents">Kalshi / Polymarket</label>
+<label><input type="radio" name="bc-mode" value="pickem">Pick’em</label>
+</fieldset>
+
+<div class="grid">
+<form class="card" id="bc-form" novalidate onsubmit="return false">
+
+<div data-mode="odds">
+<div class="f"><label for="bc-am">American odds</label><input id="bc-am" type="number" step="any" value="-110" aria-describedby="bc-am-h"><span class="hint" id="bc-am-h">Like -110 or +150.</span></div>
+<div class="f" style="margin-top:16px"><label for="bc-am2">Other side’s odds <span class="muted" style="font-weight:400">(optional)</span></label><input id="bc-am2" type="number" step="any" placeholder="e.g. -110" aria-describedby="bc-am2-h"><span class="hint" id="bc-am2-h">Add the opposite side to see the juice and the no-vig chance.</span></div>
+</div>
+
+<div data-mode="cents" hidden>
+<div class="f"><label for="bc-c">Price in cents</label><input id="bc-c" type="number" step="any" min="1" max="99" value="55" aria-describedby="bc-c-h"><span class="hint" id="bc-c-h">What one Yes (or No) contract costs. It pays $1 if it wins.</span></div>
+<label class="chk" style="margin-top:12px"><input type="checkbox" id="bc-fee" checked>Include taker fee</label>
+<div class="row2" id="bc-feebox">
+<div class="f"><label for="bc-rate">Fee rate</label><input id="bc-rate" type="number" step="any" min="0" value="0.07"></div>
+<div class="f"><label for="bc-n">Contracts</label><input id="bc-n" type="number" step="1" min="1" value="10"></div>
+</div>
+<p class="hint" style="margin-top:8px">Kalshi’s standard taker fee is rate × contracts × price × (1 − price), rounded up to the next cent, with a rate of 0.07. Polymarket US uses the same shape with a rate that depends on your volume. Resting (maker) orders usually pay less or nothing. Check your app’s fee page.</p>
+</div>
+
+<div data-mode="pickem" hidden>
+<div class="row2">
+<div class="f"><label for="bc-pt">Play type</label><select id="bc-pt"><option value="power">All must hit</option><option value="flex">Flex</option></select></div>
+<div class="f"><label for="bc-legs">Picks</label><select id="bc-legs"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+</div>
+<div class="f" data-pt="power" style="margin-top:16px"><label for="bc-m">Payout multiplier</label><input id="bc-m" type="number" step="any" min="1" value="6" aria-describedby="bc-m-h"><span class="hint" id="bc-m-h">Total payout for a $1 entry, like 3 for 3x.</span></div>
+<div data-pt="flex" hidden style="margin-top:16px">
+<p class="lb" style="font-weight:600">Payout multipliers</p>
+<div class="row3" style="margin-top:6px">
+<div class="f"><label for="bc-f0" class="hint" style="font-weight:600">All hit</label><input id="bc-f0" type="number" step="any" min="0" value="10"></div>
+<div class="f"><label for="bc-f1" class="hint" style="font-weight:600">1 miss</label><input id="bc-f1" type="number" step="any" min="0" value="2"></div>
+<div class="f"><label for="bc-f2" class="hint" style="font-weight:600">2 misses</label><input id="bc-f2" type="number" step="any" min="0" value="0.4"></div>
+</div>
+<p class="hint" style="margin-top:6px">Example numbers. Use the payouts your app shows for this entry, since they change by app and by pick.</p>
+</div>
+</div>
+
+<div class="f" style="padding-top:16px;border-top:1px solid #2A2F39"><label for="bc-me">Your chance <span class="muted" style="font-weight:400">(optional)</span></label><input id="bc-me" type="number" step="any" min="0" max="100" placeholder="e.g. 58" aria-describedby="bc-me-h"><span class="hint" id="bc-me-h"><span data-mode="odds">Your own chance this side wins, in %.</span><span data-mode="cents" hidden>Your own chance this contract wins, in %.</span><span data-mode="pickem" hidden>Your chance for each pick, in %. Assumes the picks don’t depend on each other.</span></span></div>
+</form>
+
+<section class="card" aria-labelledby="bc-out-h" aria-live="polite">
+<h2 id="bc-out-h" class="hint" style="font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Break-even</h2>
+<div>
+<p class="big" id="bc-be">52.4%</p>
+<p id="bc-be-t" style="margin-top:6px">You need to win 52.4% of the time to break even.</p>
+<p class="err" id="bc-err" hidden></p>
+</div>
+<dl id="bc-dl"></dl>
+<p class="verdict" id="bc-v" hidden></p>
+</section>
+</div>
+
+<a class="cta" href="/" id="bc-cta">See this week’s ScriptProps prices</a>
+
+<div class="prose">
+<section><h2>What break-even means</h2><p>Every price hides a win rate. Break-even is the share of the time a bet has to win for you to get back exactly what you put in over the long run. Win more often than that and the price is good for you. Win less and it isn’t, no matter how strong the read feels.</p><p>So the question is never only “will this hit?” It is “will this hit more often than the price needs?”</p></section>
+<section><h2>Sportsbook odds</h2><p>For negative odds like <code>-110</code>, break-even is <code>110 ÷ (110 + 100) = 52.4%</code>. For positive odds like <code>+150</code>, it is <code>100 ÷ (150 + 100) = 40%</code>.</p><p>Add both sides and the two chances sum to more than 100%. The extra is the juice (vig). Scale both sides down so they sum to 100% and you get the no-vig chance, a rough read of what the market thinks before its cut.</p></section>
+<section><h2>Kalshi and Polymarket cents</h2><p>A contract that costs 55¢ pays $1 if it wins, so without fees it breaks even at 55%. Taker fees raise the real cost per contract. On Kalshi’s standard schedule a 55¢ contract costs about 2¢ extra, so break-even moves to about 57%. Fees are largest near 50¢ and shrink toward 1¢ and 99¢.</p></section>
+<section><h2>Pick’em payouts</h2><p>When every pick has to hit, a payout of <code>M</code>x on <code>n</code> picks breaks even when each pick hits <code>(1 ÷ M)</code> to the power of <code>1 ÷ n</code>. A 3-pick at 6x needs each pick to hit about 55%. A 2-pick at 3x needs about 57.7%.</p><p>Flex plays pay something back on a miss or two, so the calculator solves for the per-pick chance where the expected payout equals your entry. Both assume the picks are independent. Picks from the same game often aren’t, which can help or hurt.</p></section>
+<section><h2>Using your own read</h2><p>Put your own chance in the optional box and the calculator shows the gap to break-even and the expected return on $10. A small gap is easy to be wrong about, so treat it as a check on price, not a reason to bet more. Information only. A good price can still lose.</p></section>
+</div>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var mode='odds',sent={},timer=null,touched=false;
+function num(id){var el=$(id),v=el.value.trim();if(v==='')return null;var x=Number(v);return isFinite(x)?x:NaN;}
+function pct(x,d){return (x*100).toFixed(d==null?1:d)+'%';}
+function amer(q){if(!(q>0&&q<1))return '—';var a=q>=0.5?-100*q/(1-q):100*(1-q)/q;a=Math.round(a);return (a>0?'+':'')+a;}
+function dec(q){return q>0?(1/q).toFixed(2):'—';}
+function money(x){return (x<0?'−$':'+$')+Math.abs(x).toFixed(2);}
+function fromAm(a){if(a==null||isNaN(a)||(a>-100&&a<100))return NaN;return a<0?-a/(-a+100):100/(a+100);}
+function choose(n,k){var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}
+function flexEV(p,n,pays){var ev=0;for(var m=0;m<pays.length&&m<=n;m++)ev+=choose(n,m)*Math.pow(p,n-m)*Math.pow(1-p,m)*pays[m];return ev;}
+function solveFlex(n,pays){if(flexEV(1,n,pays)<1)return NaN;var lo=0,hi=1;for(var i=0;i<60;i++){var mid=(lo+hi)/2;if(flexEV(mid,n,pays)<1)lo=mid;else hi=mid;}return (lo+hi)/2;}
+function show(sel){[].forEach.call(document.querySelectorAll('.bc [data-mode]'),function(el){el.hidden=el.getAttribute('data-mode')!==mode;});}
+function rows(list){$('bc-dl').innerHTML=list.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('');}
+function fail(msg){$('bc-be').textContent='—';$('bc-be-t').textContent='';$('bc-err').textContent=msg;$('bc-err').hidden=false;rows([]);$('bc-v').hidden=true;}
+function verdict(me,be,ret){var v=$('bc-v');if(me==null){v.hidden=true;return;}if(isNaN(me)||me<=0||me>=100){v.hidden=false;v.className='verdict';v.textContent='Enter your chance as a number between 0 and 100.';return;}
+var gap=me/100-be;v.hidden=false;if(Math.abs(gap)<0.0005){v.className='verdict';v.textContent='Right at break-even. Expected return on $10: about $0.';return;}v.className='verdict '+(gap>0?'ok':'no');
+v.textContent=(gap>0?'Above break-even by ':'Below break-even by ')+Math.abs(gap*100).toFixed(1)+' points. Expected return on $10: '+money(ret(me/100))+'.';}
+function calc(){
+$('bc-err').hidden=true;var me=num('bc-me'),be,list=[],ret;
+['bc-am','bc-am2','bc-c','bc-m'].forEach(function(id){$(id).removeAttribute('aria-invalid');});
+if(mode==='odds'){
+var a=num('bc-am'),q=fromAm(a);if(isNaN(q)){$('bc-am').setAttribute('aria-invalid','true');return fail('Enter American odds of -100 or lower, or +100 or higher.');}
+be=q;var win=a<0?10*100/-a:10*a/100;
+list.push(['Implied chance',pct(q)],['Decimal odds',dec(q)],['Profit on a $10 win','$'+win.toFixed(2)],['Kalshi-style price',(q*100).toFixed(1)+'¢']);
+var b=num('bc-am2');if(b!=null){var q2=fromAm(b);if(isNaN(q2)){$('bc-am2').setAttribute('aria-invalid','true');}else{var s=q+q2;list.push(['Juice (both sides)',s>1?pct(s-1):'none'],['No-vig chance',pct(q/s)],['No-vig fair odds',amer(q/s)]);}}
+ret=function(p){return p*win-(1-p)*10;};
+}else if(mode==='cents'){
+var c=num('bc-c');if(c==null||isNaN(c)||c<=0||c>=100){$('bc-c').setAttribute('aria-invalid','true');return fail('Enter a price between 1 and 99 cents.');}
+var P=c/100,fee=0;if($('bc-fee').checked){var r=num('bc-rate')||0,n=Math.max(1,Math.round(num('bc-n')||1));fee=Math.ceil(r*n*P*(1-P)*100-1e-9)/100/n;}
+var cost=P+fee;be=cost;if(cost>=1)return fail('With fees this contract costs $1 or more, so it can’t make money.');
+var k=10/cost;
+list.push(['Fee per contract',fee?(fee*100).toFixed(2)+'¢':'none'],['Cost per contract',(cost*100).toFixed(2)+'¢'],['Same as American odds',amer(cost)],['Decimal odds',dec(cost)],['Profit on a $10 win','$'+(k-10).toFixed(2)]);
+ret=function(p){return p*k-10;};
+}else{
+var n2=Number($('bc-legs').value),flex=$('bc-pt').value==='flex',pays;
+if(!flex){var M=num('bc-m');if(M==null||isNaN(M)||M<=1){$('bc-m').setAttribute('aria-invalid','true');return fail('Enter a payout multiplier above 1.');}pays=[M];}
+else{pays=[num('bc-f0')||0,num('bc-f1')||0,num('bc-f2')||0];}
+be=flex?solveFlex(n2,pays):Math.pow(1/pays[0],1/n2);
+if(isNaN(be))return fail('These payouts can’t break even, even if every pick hits.');
+list.push(['Per-pick break-even',pct(be)],['Chance all '+n2+' hit at that rate',pct(Math.pow(be,n2))],['Same as American odds, per pick',amer(be)]);
+if(!flex)list.push(['Payout on $10','$'+(10*pays[0]).toFixed(2)]);
+ret=function(p){return 10*(flex?flexEV(p,n2,pays):Math.pow(p,n2)*pays[0])-10;};
+}
+$('bc-be').textContent=pct(be);
+$('bc-be-t').textContent=mode==='pickem'?'Each pick needs to hit '+pct(be)+' of the time to break even.':'You need to win '+pct(be)+' of the time to break even.';
+rows(list);verdict(me,be,ret);
+if(touched&&window.gtag&&!sent[mode]){clearTimeout(timer);timer=setTimeout(function(){if(!sent[mode]){sent[mode]=1;gtag('event','price_check',{platform:mode==='cents'?'prediction_market':mode});}},1500);}
+}
+document.querySelectorAll('input[name=bc-mode]').forEach(function(r){r.addEventListener('change',function(){mode=r.value;show();calc();});});
+$('bc-fee').addEventListener('change',function(){$('bc-feebox').hidden=!this.checked;});
+$('bc-pt').addEventListener('change',function(){var f=this.value==='flex';document.querySelector('[data-pt=power]').hidden=f;document.querySelector('[data-pt=flex]').hidden=!f;$('bc-legs').value=f?'5':'3';});
+$('bc-form').addEventListener('input',function(){touched=true;calc();});
+$('bc-form').addEventListener('change',function(){touched=true;calc();});
+$('bc-cta').addEventListener('click',function(){if(window.gtag)gtag('event','learn_cta_click',{page:'break-even-calculator',link_url:this.href});});
+show();calc();
+})();
+</script>
+
+<aside aria-labelledby="support-h" style="max-width: 892px; margin: 0 auto; box-sizing: border-box; padding: 24px 16px 0"><div style="box-sizing: border-box; padding: 16px; border-radius: 12px; background: #171A21; border: 1px solid #3A404C; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="flex: 1 1 280px"><h2 id="support-h" style="margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700">Keep ScriptProps free</h2><p style="margin: 4px 0 0; color: #C3C8D2; text-wrap: pretty">Every card, pick and result here is free. If it helps you, you can chip in to cover the data and hosting.</p></div>
+<a href="https://ko-fi.com/scriptprops" target="_blank" rel="noopener" aria-label="Support ScriptProps on Ko-fi (opens in a new tab)" class="sp-tip" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 8px; border: 2px solid #ECEEF2; color: #ECEEF2; font-weight: 700; text-decoration: none">Support on Ko-fi</a>
+
+</div></aside>
+
+<footer style="max-width: 892px; margin: 0 auto; box-sizing: border-box; padding: 24px 16px 40px; font-size: 14px; color: #A3AAB8"><div style="padding-top: 16px; border-top: 1px solid #3A404C; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; max-width: 80ch">Information only. A good price can still lose. 18+ or 21+ depending on the app and your state. Gambling problem? Call <span style="white-space: nowrap">1-800-GAMBLER</span>. Player stats from nflverse. Links on the Apps page are paid referral links.</p><p style="margin: 0"><a href="/terms/" style="color:#C3C8D2">Terms</a> · <a href="/privacy/" style="color:#C3C8D2">Privacy</a> · <a href="https://x.com/scriptprops" target="_blank" rel="noopener" style="color:#C3C8D2">Follow on X</a></p></div></footer>
+</div>
+
+</body>
+</html>
