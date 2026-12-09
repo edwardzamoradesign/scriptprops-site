@@ -7,6 +7,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G7Y49BJFED');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var r=a.getAttribute('rel')||'',h=a.href,l=a.getAttribute('aria-label')||'',i=l.indexOf('Sign up on ');
 if(r.indexOf('sponsored')>-1){gtag('event','referral_click',{app:i>-1?l.slice(i+11).split(' (')[0]:a.hostname,link_url:h});}
+else if(a.classList.contains('gs-calc')){var q=location.pathname.split('/');gtag('event','calc_link_click',{game:(q[3]||'')+'/'+(q[4]||''),section:a.getAttribute('data-calc')||''});}
 else if(a.hostname.indexOf('ko-fi.com')>-1)gtag('event','tip_click',{link_url:h});
 else if((a.hostname==='x.com'||a.hostname==='twitter.com')&&a.pathname.toLowerCase().indexOf('/scriptprops')===0)gtag('event','x_follow_click',{link_url:h});},true);</script>
 <script>(function(){if(!window.IntersectionObserver)return;var q=location.pathname.split('/');if(q[1]!=='nfl'||q.length<5||q[3].indexOf('week-')!==0)return;var g=q[3]+'/'+q[4],seen={},io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var k=e.target.id.slice(e.target.id.indexOf('-')+1);io.unobserve(e.target);if(seen[k])return;seen[k]=1;gtag('event','section_view',{game:g,section:k});});},{rootMargin:'0px 0px -40% 0px'});
@@ -109,6 +110,8 @@ body{margin:0;background:#0E1014;color-scheme:dark}
 <h1>Break-even calculator</h1>
 <p class="lede">Enter the price your app shows. See the win rate you need just to break even, then compare it to your own read.</p>
 </div>
+
+<p class="verdict" id="bc-from" role="note" hidden style="font-weight:400;color:#ECEEF2"></p>
 
 <fieldset class="seg" id="bc-mode">
 <legend>Price type</legend>
@@ -233,6 +236,18 @@ $('bc-pt').addEventListener('change',function(){var f=this.value==='flex';docume
 $('bc-form').addEventListener('input',function(){touched=true;calc();});
 $('bc-form').addEventListener('change',function(){touched=true;calc();});
 $('bc-cta').addEventListener('click',function(){if(window.gtag)gtag('event','learn_cta_click',{page:'break-even-calculator',link_url:this.href});});
+// Prefill from a game page's "Check your price" link: ?type=odds|cents|pickem&am=&c=&m=&legs=&me=&all=&for=
+(function(){var q;try{q=new URLSearchParams(location.search);}catch(e){return;}
+var t=q.get('type');if(['odds','cents','pickem'].indexOf(t)<0)return;
+function set(id,k){var v=q.get(k);if(v!==null&&v!==''&&isFinite(Number(v)))$(id).value=v;}
+mode=t;document.querySelector('input[name=bc-mode][value='+t+']').checked=true;
+set('bc-am','am');set('bc-am2','am2');set('bc-c','c');set('bc-m','m');set('bc-me','me');
+var lg=q.get('legs');if(lg&&/^[2-8]$/.test(lg)){$('bc-pt').value='power';$('bc-legs').value=lg;}
+var all=Number(q.get('all')),per='';if(t==='pickem'&&all>0&&all<100){var n=Number($('bc-legs').value);per=(Math.pow(all/100,1/n)*100).toFixed(1);$('bc-me').value=per;}
+var f=(q.get('for')||'').slice(0,120),b=$('bc-from'),msg='Prefilled from a ScriptProps game page'+(f?': ':'.');
+b.textContent='';b.appendChild(document.createTextNode(msg));if(f){var st=document.createElement('strong');st.textContent=f;b.appendChild(st);b.appendChild(document.createTextNode('.'));}
+b.appendChild(document.createTextNode(per?' ScriptProps gives all '+n+' a '+all+'% chance together, about '+per+'% per pick. The payout is the lowest one worth it. Change it to what your app shows.':' The price is the one we saw when we posted, and your chance is the ScriptProps chance. Change the price to what your app shows.'));
+b.hidden=false;})();
 show();calc();
 })();
 </script>
